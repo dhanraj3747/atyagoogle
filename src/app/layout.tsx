@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Manrope, Inter } from 'next/font/google'
+import Script from 'next/script'
 import SmoothScroll from '@/components/ui/SmoothScroll'
 import '@/styles/globals.css'
 
@@ -42,9 +43,27 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
-      <body className="noise-bg antialiased font-body text-brand-ink bg-brand-cream">
-        <SmoothScroll>{children}</SmoothScroll>
-      </body>
+
+<body className="noise-bg antialiased font-body text-brand-ink bg-brand-cream">
+
+  <Script
+    src="https://www.googletagmanager.com/gtag/js?id=G-RMZQECTGBC"
+    strategy="afterInteractive"
+  />
+
+  <Script id="google-analytics" strategy="afterInteractive">
+    {`
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-RMZQECTGBC');
+    `}
+  </Script>
+
+  <SmoothScroll>{children}</SmoothScroll>
+
+</body>
+
     </html>
   )
 }
